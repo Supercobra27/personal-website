@@ -1,0 +1,5 @@
+- [GitHub](https://github.com/Supercobra27)
+- [LinkedIn](https://linkedin.com/in/rysilverberg)
+- [X](https://x.com/rysilverberg)
+- [Substack](https://substack.com/@rysilverberg)
+- [Email](mailto:silverbergryan@gmail.com)

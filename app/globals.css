@@ -1,26 +1,102 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --ink: #111111;
+  --body-c: #333333;
+  --value: #555555;
+  --desc: #777777;
+  --soft: #999999;
+  --muted: #aaaaaa;
+  --faint: #bbbbbb;
+  --ghost: #cccccc;
+  --line: #f4f4f4;
+  --line-2: #efefef;
+  --edge: #eeeeee;
+  --card: #fafafa;
+  --deco: #dddddd;
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --ink: #ededed;
+  --body-c: #d4d4d4;
+  --value: #b3b3b3;
+  --desc: #9a9a9a;
+  --soft: #8a8a8a;
+  --muted: #737373;
+  --faint: #5f5f5f;
+  --ghost: #4d4d4d;
+  --line: #262626;
+  --line-2: #2e2e2e;
+  --edge: #333333;
+  --card: #1a1a1a;
+  --deco: #444444;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-lato), sans-serif;
+  --font-body: var(--font-lato), sans-serif;
+  --color-ink: var(--ink);
+  --color-body-c: var(--body-c);
+  --color-value: var(--value);
+  --color-desc: var(--desc);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-ghost: var(--ghost);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-edge: var(--edge);
+  --color-card: var(--card);
+  --color-deco: var(--deco);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--body-c);
+}
+
+/* Typography plugin overrides to match the site's look */
+.prose {
+  --tw-prose-body: var(--body-c);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--desc);
+  --tw-prose-links: var(--value);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--soft);
+  --tw-prose-bullets: var(--ghost);
+  --tw-prose-hr: var(--line-2);
+  --tw-prose-quotes: var(--desc);
+  --tw-prose-quote-borders: var(--line-2);
+  --tw-prose-captions: var(--soft);
+  --tw-prose-code: var(--body-c);
+  --tw-prose-pre-code: var(--body-c);
+  --tw-prose-pre-bg: var(--card);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+}
+.prose :is(h1, h2, h3, h4) {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.prose blockquote {
+  font-style: normal;
+  font-weight: 300;
+}
+.prose code::before,
+.prose code::after {
+  content: "";
+}
+.prose pre {
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+.prose img {
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
