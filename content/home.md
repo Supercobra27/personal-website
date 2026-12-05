@@ -6,7 +6,7 @@ meta:
   - label: School
     value: Queen's University, Computer Engineering
   - label: Currently
-    value: CAESAR Lab — PMIx
+    value: CAESAR Lab — Malleable Compute
   - label: Status
     value: Open to opportunities
 ---
