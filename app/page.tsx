@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { getHome, getWork, getFeatured, getLinks } from "@/lib/content";
 import { getPosts } from "@/lib/posts";
 import { SiteFooter } from "./site-footer";
+import GithubStatus from "./github-status";
 
 const bioLink =
   "[&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-deco [&_a:hover]:decoration-soft";
@@ -28,6 +30,9 @@ export default function Home() {
             <span className="text-[0.85rem] text-value font-[300]">{value}</span>
           </div>
         ))}
+        <Suspense fallback={null}>
+          <GithubStatus />
+        </Suspense>
       </div>
 
       <div className="border-t border-line-2 mb-10" />

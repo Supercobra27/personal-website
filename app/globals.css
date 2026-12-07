@@ -100,3 +100,11 @@ body {
   border: 1px solid var(--line);
   border-radius: 6px;
 }
+
+/* &text& markdown hook: glows on hover */
+.glow {
+  transition: text-shadow 0.25s ease;
+}
+.glow:hover {
+  text-shadow: 0 0 6px currentColor, 0 0 18px currentColor;
+}

@@ -38,3 +38,7 @@ export function greet(name: string): string {
 ## Images
 
 ![Placeholder](https://placehold.co/680x320/f4f4f4/999?text=Your+image+here)
+
+## Glow
+
+Wrap text in ampersands to make it glow on hover: &this glows when you hover&.

@@ -2,6 +2,7 @@
 name: Ryan Silverberg
 resume: /Resume.pdf
 quote: สายน้ำไม่ไหลย้อยกลับ  
+github_user: Supercobra27
 meta:
   - label: School
     value: Queen's University, Computer Engineering

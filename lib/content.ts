@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { wrapGlow } from "./posts";
 
 const contentDir = path.join(process.cwd(), "content");
 
@@ -16,7 +17,7 @@ function list(dir: string): string[] {
     .sort();
 }
 
-const toHtml = (content: string) => marked.parse(content, { async: false }) as string;
+const toHtml = (content: string) => marked.parse(wrapGlow(content), { async: false }) as string;
 
 export function getHome() {
   const { data, content } = load("home.md");
@@ -24,6 +25,7 @@ export function getHome() {
     name: String(data.name ?? ""),
     resume: String(data.resume ?? "#"),
     quote: String(data.quote ?? ""),
+    githubUser: String(data.github_user ?? ""),
     meta: (Array.isArray(data.meta) ? data.meta : []).map((m: Record<string, unknown>) => ({
       label: String(m.label ?? ""),
       value: String(m.value ?? ""),

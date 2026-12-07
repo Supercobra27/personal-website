@@ -47,5 +47,11 @@ export function formatDate(date: string): string {
 }
 
 export function renderMarkdown(content: string): string {
-  return marked.parse(content, { async: false }) as string;
+  return marked.parse(wrapGlow(content), { async: false }) as string;
+}
+
+// &glowing text& -> <span class="glow"> (custom hook styled in globals.css).
+// caveat: pairs the nearest two &, so prose with two stray & can mis-pair — use sparingly.
+export function wrapGlow(content: string): string {
+  return content.replace(/&([^&\n]+?)&/g, '<span class="glow">$1</span>');
 }
